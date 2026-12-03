@@ -11,6 +11,8 @@ Website: **https://hyo-ai-unist.github.io**
 | `index.html` | 홈페이지 전체 (본문과 스타일) |
 | `assets/Hyogi_Kim_CV.pdf` | CV PDF |
 | `cv/Hyogi_Kim_CV.tex` | CV LaTeX 원본 |
+| `assets/profile.jpg` | 프로필 사진 (600×600, 메타데이터 제거) |
+| `assets/scholarship_certificate_2026.pdf` | 국가우수장학금 증서 (생년월일 가림) |
 | `404.html` | 없는 주소로 들어왔을 때 보이는 페이지 |
 
 ## 수정하고 배포하기

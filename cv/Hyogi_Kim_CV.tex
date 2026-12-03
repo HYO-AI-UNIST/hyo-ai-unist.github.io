@@ -21,7 +21,7 @@
 
 % Section headings: small bold title with a thin rule
 \titleformat{\section}{\normalsize\bfseries\scshape}{}{0em}{}[{\color{rule}\titlerule}]
-\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\section}{0pt}{8pt}{3.5pt}
 
 \setlist[itemize]{leftmargin=13pt,itemsep=1.5pt,topsep=2pt,parsep=0pt,label={\small\textbullet}}
 
@@ -48,12 +48,17 @@ past experience, when to add capacity, and skills as the unit of memory; memory 
 
 % ---------- Education ----------
 \section{Education}
-\entry{Ulsan National Institute of Science and Technology (UNIST)}{Ulsan, Korea}{B.S. program in Computer Science and Engineering}
+\textbf{Ulsan National Institute of Science and Technology (UNIST)}\hfill{\small Mar 2022 -- Feb 2028 (expected)}\par
+B.S. in Computer Science and Engineering\hfill GPA 4.06 / 4.3\par\vspace{2pt}
+{\small\textit{Selected coursework:}
+Natural Language Processing (A+), Mathematical Statistics (A0), Probability and Random Processes (A+),
+Applied Linear Algebra (A+), Algorithms (A+), Operating Systems (A0), Computer Architecture (A+),
+Mobile Computing (A+)}\par
 
 % ---------- Research ----------
 \section{Research Experience}
 
-\entry{Continual Learning for Vision-Language-Action Models}{2026 -- present}{AICP research team, UNIST}
+\entry{Continual Learning for Vision-Language-Action Models}{2026}{Undergraduate research intern, \href{https://sites.google.com/view/asd-lab}{Autonomous Systems and Decision-making Lab} (Prof.\ Hyungho Na), UNIST \textup{$\cdot$} AICP team project}
 \begin{itemize}
   \item Gathered sequential SmolVLA baselines on LIBERO and helped design a team study of forgetting
         and replay, in simulation and on an SO-101 robot arm.
@@ -69,10 +74,9 @@ past experience, when to add capacity, and skills as the unit of memory; memory 
 \begin{itemize}
   \item Studied MemGPT-style agents with Llama-3-8B and Mistral-7B on MSC Deep Memory Retrieval
         (500 questions), separating tool-call, retrieval, and answer-generation failures.
-  \item Distilled 398 judge-approved GPT-4.1 traces into rank-8 and rank-16 LoRA adapters for Llama-3-8B
-        and probed the loop one component at a time. Judge accuracy rose from 0.58 to 0.87 with the
-        teacher's retrieved evidence but only to 0.63 with its queries: the bottleneck is acquiring
-        evidence, not generating answers.
+  \item Distilled 398 judge-approved GPT-4.1 traces into rank-8/16 LoRA adapters for Llama-3-8B. Judge
+        accuracy rose from 0.58 to 0.87 with the teacher's retrieved evidence but only to 0.63 with its
+        queries: the bottleneck is acquiring evidence, not generating answers.
 \end{itemize}
 \gap
 
@@ -86,8 +90,7 @@ past experience, when to add capacity, and skills as the unit of memory; memory 
 \entry{skill-PI: Skills as the Unit of Memory on $\pi_{0.5}$}{2026}{Independent research \textup{$\cdot$} design and early implementation}
 \begin{itemize}
   \item Designing a continual VLA with per-skill LoRA adapters on the $\pi_{0.5}$ action expert, a frozen
-        vision-language planner that binds named skills to goals and decides when a new skill is needed,
-        and text notes from past attempts in place of planner fine-tuning.
+        VLM planner that binds skills to goals and adds new ones when needed, and text notes from past attempts.
 \end{itemize}
 
 % ---------- Projects ----------
@@ -110,7 +113,7 @@ past experience, when to add capacity, and skills as the unit of memory; memory 
 \section{Patent and Honors}
 \begin{tabularx}{\linewidth}{@{}X r@{}}
   \textbf{Patent:} Object Tracking Device, KR 10-3024516 (sole inventor) & {\small 2026} \\[1.5pt]
-  \textbf{National Scholarship for Science and Engineering}, Korea Student Aid Foundation & \\[1.5pt]
+  \textbf{National Scholarship for Science and Engineering}, Korea Student Aid Foundation (\href{https://hyo-ai-unist.github.io/assets/scholarship_certificate_2026.pdf}{certificate}) & {\small 2026} \\[1.5pt]
   \textbf{Intel ISEF}, AAAI Honorable Mention (team) & {\small 2019} \\
 \end{tabularx}
 
