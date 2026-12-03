@@ -29,6 +29,13 @@
   ul { padding-left: 1.2rem; margin: 0 0 1rem; }
   li { margin-bottom: .4rem; }
   footer { max-width: 42rem; margin: 3rem auto 0; color: #888; font-size: .9rem; }
+  .intro { display: flex; align-items: flex-start; gap: 2rem; }
+  .intro > div { flex: 1; min-width: 0; }
+  .photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; flex-shrink: 0; margin-top: .4rem; }
+  @media (max-width: 600px) {
+    .intro { flex-direction: column-reverse; gap: 1rem; }
+    .photo { width: 120px; height: 120px; margin-top: 0; }
+  }
   @media (prefers-color-scheme: dark) {
     body { color: #ddd; background: #161616; }
     h1 span, .meta { color: #999; }
@@ -40,6 +47,8 @@
 <body>
 <main>
 
+<header class="intro">
+<div>
 <h1>Hyogi Kim<span lang="ko">김효기</span></h1>
 
 <p>I'm an undergraduate in Computer Science and Engineering at <a href="https://www.unist.ac.kr/">UNIST</a> in Ulsan, Korea. I work on continual learning for robot manipulation, mostly with vision-language-action (VLA) models such as π0.5, both in simulation (LIBERO) and on an SO-101 arm.</p>
@@ -47,6 +56,9 @@
 <p>Most of my questions come from a bigger one: what does it mean for a learning system to remember? When a robot needs a new skill, we usually fine-tune it again and hope the old skills survive. I would like robots to learn more the way people do. They should keep what is useful, recognize when something is genuinely new, and learn faster because of what they already know.</p>
 
 <p><a href="mailto:jeff4380@unist.ac.kr">Email</a> &nbsp;/&nbsp; <a href="assets/Hyogi_Kim_CV.pdf">CV</a> &nbsp;/&nbsp; <a href="https://github.com/HYO-AI-UNIST">GitHub</a></p>
+</div>
+<img class="photo" src="assets/profile.jpg" alt="Photo of Hyogi Kim" width="160" height="160">
+</header>
 
 <h2>Research</h2>
 
