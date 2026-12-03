@@ -1,61 +1,126 @@
+% Hyogi Kim — CV
+% Build: pdflatex -interaction=nonstopmode -halt-on-error -output-directory=.build cv/Hyogi_Kim_CV.tex
 \documentclass[10pt,a4paper]{article}
-\usepackage[margin=18mm]{geometry}
+\usepackage[top=15mm,bottom=13mm,left=18mm,right=18mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{helvet}
-\renewcommand{\familydefault}{\sfdefault}
+\usepackage{charter}
+\usepackage{microtype}
 \usepackage{xcolor}
-\definecolor{accent}{HTML}{254F43}
-\usepackage[colorlinks=true,urlcolor=accent]{hyperref}
+\definecolor{linkblue}{HTML}{1F5FA8}
+\definecolor{muted}{HTML}{555555}
+\definecolor{rule}{HTML}{BBBBBB}
+\usepackage[colorlinks=true,urlcolor=linkblue,pdftitle={Hyogi Kim - CV},pdfauthor={Hyogi Kim}]{hyperref}
 \usepackage{enumitem}
 \usepackage{titlesec}
+\usepackage{tabularx}
+
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
-\titleformat{\section}{\large\color{accent}}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{8pt}{4pt}
-\setlist[itemize]{leftmargin=14pt,itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{0pt}
+
+% Section headings: small bold title with a thin rule
+\titleformat{\section}{\normalsize\bfseries\scshape}{}{0em}{}[{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+
+\setlist[itemize]{leftmargin=13pt,itemsep=1.5pt,topsep=2pt,parsep=0pt,label={\small\textbullet}}
+
+% \entry{title}{date}{affiliation / role line}
+\newcommand{\entry}[3]{%
+  \textbf{#1}\hfill{\small #2}\par
+  {\small\color{muted}\itshape #3}\par\vspace{1pt}}
+\newcommand{\gap}{\vspace{4pt}}
+
 \begin{document}
-{\Huge Hyogi Kim}\hfill {\small Updated November 2026}\\[5pt]
-UNIST $\cdot$ Computer Science and Engineering\\
-\href{mailto:jeff4380@unist.ac.kr}{jeff4380@unist.ac.kr} $\cdot$ \href{https://github.com/HYO-AI-UNIST}{GitHub} $\cdot$ \href{https://hyo-ai-unist.github.io}{hyo-ai-unist.github.io}
+
+% ---------- Header ----------
+{\LARGE\bfseries Hyogi Kim}\hfill{\small\color{muted} Updated December 2026}\par\vspace{4pt}
+Undergraduate in Computer Science and Engineering, UNIST\par\vspace{2pt}
+{\small
+\href{mailto:jeff4380@unist.ac.kr}{jeff4380@unist.ac.kr}\quad$\cdot$\quad
+\href{https://hyo-ai-unist.github.io}{hyo-ai-unist.github.io}\quad$\cdot$\quad
+\href{https://github.com/HYO-AI-UNIST}{github.com/HYO-AI-UNIST}}
+
+% ---------- Research interests ----------
+\section{Research Interests}
+Continual learning for robot manipulation with vision-language-action (VLA) models: what to keep from
+past experience, when to add capacity, and skills as the unit of memory; memory in language-model agents.
+
+% ---------- Education ----------
 \section{Education}
-\textbf{Ulsan National Institute of Science and Technology (UNIST)}\\
-Undergraduate in Computer Science and Engineering \hfill Ulsan, South Korea
-\section{Research interests}
-Long-term memory in AI agents, continual learning, and skill reuse in robot learning.
-\section{Selected research and projects}
-\textbf{Nano-MemGPT | Diagnosing Small-Model Memory Failures}\hfill {\small 2026}\\
-{\small Independent research $\cdot$ \href{https://github.com/HYO-AI-UNIST/Nano-MemGPT/blob/602729559ca1d2c6183f50614db791fcc6a22358/docs/latex/final_paper.pdf}{Technical report}}
+\entry{Ulsan National Institute of Science and Technology (UNIST)}{Ulsan, Korea}{B.S. program in Computer Science and Engineering}
+
+% ---------- Research ----------
+\section{Research Experience}
+
+\entry{Continual Learning for Vision-Language-Action Models}{2026 -- present}{AICP research team, UNIST}
 \begin{itemize}
-\item Ran a 500-question memory-retrieval benchmark and used 398 judge-approved teacher traces to separate tool-call, retrieval, and answer-generation failures.
-\item Trained rank-8 and rank-16 LoRA adapters for Llama-3-8B; compared teacher query hints with direct replay of retrieved evidence.
+  \item Gathered sequential SmolVLA baselines on LIBERO and helped design a team study of forgetting
+        and replay, in simulation and on an SO-101 robot arm.
+  \item Proposed DeMux/Mux, which reuses existing components and adds capacity only when they are
+        insufficient.
+  \item Implemented a version on a frozen $\pi_{0.5}$ in which each task is a composition over a shared,
+        append-only low-rank basis that grows only when the current basis cannot handle the task;
+        results not yet reported (\href{https://github.com/HYO-AI-UNIST/skill-dictionary-VLA}{code}).
 \end{itemize}
-\textbf{Continual Learning for Robot Manipulation}\hfill {\small 2026}\\
-{\small AICP research team, UNIST}
+\gap
+
+\entry{Diagnosing Memory Failures in Small Language-Model Agents}{2026}{Independent research \textup{$\cdot$} \href{https://github.com/HYO-AI-UNIST/Nano-MemGPT/blob/602729559ca1d2c6183f50614db791fcc6a22358/docs/latex/final_paper.pdf}{technical report} \textup{$\cdot$} \href{https://github.com/HYO-AI-UNIST/Nano-MemGPT}{code}}
 \begin{itemize}
-\item Gathered sequential SmolVLA baselines in LIBERO and helped design a team study of forgetting and replay in simulation and on an SO-101 robot arm.
-\item Proposed DeMux/Mux, a parameter-reuse approach that adds capacity when existing components are insufficient.
+  \item Studied MemGPT-style agents with Llama-3-8B and Mistral-7B on MSC Deep Memory Retrieval
+        (500 questions), separating tool-call, retrieval, and answer-generation failures.
+  \item Distilled 398 judge-approved GPT-4.1 traces into rank-8 and rank-16 LoRA adapters for Llama-3-8B
+        and probed the loop one component at a time. Judge accuracy rose from 0.58 to 0.87 with the
+        teacher's retrieved evidence but only to 0.63 with its queries: the bottleneck is acquiring
+        evidence, not generating answers.
 \end{itemize}
-\textbf{SkillCL | Compressed Replay for SmolVLA}\hfill {\small Ongoing}\\
-{\small Independent research}
+\gap
+
+\entry{SkillCL: Compressed Replay for SmolVLA}{Ongoing}{Independent research}
 \begin{itemize}
-\item Prototyped replay from compressed vision-language features instead of raw observations and identified accumulating reconstruction error in preliminary sequential experiments.
+  \item Prototyped replay from compressed vision-language features instead of raw observations, and
+        found that reconstruction error accumulates across tasks in preliminary sequential experiments.
 \end{itemize}
-\textbf{Maestro | Mobile Knowledge Tracing}\hfill {\small 2026}\\
-{\small Team lead $\cdot$ MobileKT methodology and evaluation support}
+\gap
+
+\entry{skill-PI: Skills as the Unit of Memory on $\pi_{0.5}$}{2026}{Independent research \textup{$\cdot$} design and early implementation}
 \begin{itemize}
-\item Contributed to MobileKT methodology and provided the Android test environment. The team's prototype bundled 1.48 MB of ONNX models and recorded a 49 ms median step latency on a Galaxy Tab S8.
+  \item Designing a continual VLA with per-skill LoRA adapters on the $\pi_{0.5}$ action expert, a frozen
+        vision-language planner that binds named skills to goals and decides when a new skill is needed,
+        and text notes from past attempts in place of planner fine-tuning.
 \end{itemize}
-\textbf{Edge AI Video Processing}\hfill {\small 2025 program}\\
-{\small National NPU AX demonstration project}
+
+% ---------- Projects ----------
+\section{Projects}
+
+\entry{Maestro: Mobile Knowledge Tracing}{2026}{Team lead \textup{$\cdot$} MobileKT methodology and evaluation support}
 \begin{itemize}
-\item Developed a C++ RTSP video pipeline with asynchronous object detection and recording on RK3588 and DEEPX DX-M1; worked on model conversion and inference validation.
+  \item Contributed to the MobileKT methodology and provided the Android test environment. The team's
+        prototype bundled 1.48\,MB of ONNX models and recorded a 49\,ms median step latency on a Galaxy Tab S8.
 \end{itemize}
-\section{Patent and honors}
-\textbf{Object Tracking Device} $\cdot$ KR 10-3024516, sole inventor \hfill 2026\\
-\textbf{National Scholarship for Science and Engineering} $\cdot$ Korea Student Aid Foundation\\
-\textbf{AAAI Honorable Mention (team), Intel ISEF} \hfill 2019\\
-\section{Technical skills}
-Python, PyTorch, C++, ONNX Runtime, Linux $\cdot$ LIBERO, SO-101, vLLM/Letta, embedded NPU deployment
+\gap
+
+\entry{Edge AI Video Processing}{2025}{National NPU AX demonstration project}
+\begin{itemize}
+  \item Developed a C++ RTSP video pipeline with asynchronous object detection and recording on an RK3588
+        board with a DEEPX DX-M1 accelerator; worked on model conversion and inference validation.
+\end{itemize}
+
+% ---------- Patent and honors ----------
+\section{Patent and Honors}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+  \textbf{Patent:} Object Tracking Device, KR 10-3024516 (sole inventor) & {\small 2026} \\[1.5pt]
+  \textbf{National Scholarship for Science and Engineering}, Korea Student Aid Foundation & \\[1.5pt]
+  \textbf{Intel ISEF}, AAAI Honorable Mention (team) & {\small 2019} \\
+\end{tabularx}
+
+% ---------- Skills ----------
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}l p{4.6cm} l X@{}}
+  \textbf{Programming} & Python, PyTorch, C++, Linux &
+  \textbf{Robot learning} & $\pi_{0.5}$ (openpi), SmolVLA, LIBERO, SO-101 \\[1.5pt]
+  \textbf{LLM agents} & vLLM, Letta, LoRA fine-tuning &
+  \textbf{Deployment} & ONNX Runtime, RK3588, DEEPX DX-M1 \\
+\end{tabularx}
+
 \end{document}
